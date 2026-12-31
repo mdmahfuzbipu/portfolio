@@ -1,26 +1,78 @@
+
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light theme design tokens */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  --background: #f5f7fa;
+  --foreground: #101722;
+  --surface: #ffffff;
+  --primary: #315e9e;
+  --primary-foreground: #ffffff;
+  --muted: #526176;
+  --border: #dce3ec;
+  --accent: #e2e9f4;
 }
 
+/* Dark theme design tokens */
+.dark {
+  color-scheme: dark;
+
+  --background: #101722;
+  --foreground: #f1f5f9;
+  --surface: #172131;
+  --primary: #9dbdf2;
+  --primary-foreground: #101722;
+  --muted: #a3b1c4;
+  --border: #2c3a4d;
+  --accent: #23344d;
+}
+
+/* Register tokens with Tailwind CSS */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Global document behavior */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* Accessible keyboard navigation */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+/* Respect user accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
