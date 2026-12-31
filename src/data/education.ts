@@ -28,5 +28,12 @@ export const education: Education[] = [
     degree: "Higher Secondary Certificate (HSC)",
     period: "2018 - 2020",
     result: "GPA: 5.00 / 5.00",
+    },
+    {
+    id: "ssc",
+    institution: "Dinajpur Zilla School",
+    degree: "Secondary School Certificate (SSC)",
+    period: "2018",
+    result: "GPA: 5.00 / 5.00",
   },
 ];
