@@ -5,7 +5,10 @@ import { Education } from "@/components/sections/education";
 import { Experience } from "@/components/sections/experience";
 import { Projects } from "@/components/sections/projects";
 import { ResearchSection } from "@/components/sections/research";
-import { Container } from "@/components/ui/container";
+import { Skills } from "@/components/sections/skills";
+import { Achievements } from "@/components/sections/achievements";
+import { LeadershipSection } from "@/components/sections/leadership";
+import { Contact } from "@/components/sections/contact";
 
 export default function Home() {
   return (
@@ -16,19 +19,10 @@ export default function Home() {
       <Experience />
       <Projects />
       <ResearchSection />
-
-      {/* Temporary section for the next phase */}
-      <Container>
-        <section id="contact" className="py-24">
-          <h2 className="text-3xl font-semibold tracking-tight">
-            Contact
-          </h2>
-
-          <p className="mt-4 text-muted">
-            Contact information is coming soon.
-          </p>
-        </section>
-      </Container>
+      <Skills />
+      <Achievements />
+      <LeadershipSection />
+      <Contact />
     </main>
   );
 }

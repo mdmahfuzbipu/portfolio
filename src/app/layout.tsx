@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Navbar } from "@/components/layout/navbar";
+import { Footer } from "@/components/layout/footer";
 
 import { ThemeProvider } from "@/components/providers/theme-provider";
 
@@ -34,8 +35,10 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
+        id="top"
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -43,8 +46,13 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <Navbar />
+
           {children}
+
+          <Footer />
         </ThemeProvider>
+        
+
       </body>
     </html>
   );
