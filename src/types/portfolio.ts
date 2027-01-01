@@ -60,3 +60,37 @@ export type Research = {
   repository?: string;
   doi?: string;
 };
+
+
+export type Skill = {
+  name: string;
+  icon?: string;
+};
+
+export type SkillCategory = {
+  id: string;
+  title: string;
+  description: string;
+  skills: Skill[];
+};
+
+export type Achievement = {
+  id: string;
+  title: string;
+  organization: string;
+  year: number;
+  description: string;
+  category: "academic" | "programming" | "project";
+  highlight?: string;
+  certificate?: string;
+};
+
+export type Leadership = {
+  id: string;
+  organization: string;
+  role: string;
+  period?: string;
+  description: string;
+  responsibilities: string[];
+  link?: string;
+};
