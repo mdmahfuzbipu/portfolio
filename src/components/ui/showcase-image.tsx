@@ -1,7 +1,6 @@
 
 import Image from "next/image";
 import { Code2 } from "lucide-react";
-
 import { cn } from "@/lib/utils";
 
 type ShowcaseImageProps = {
@@ -9,6 +8,7 @@ type ShowcaseImageProps = {
   alt: string;
   className?: string;
   sizes?: string;
+  fit?: "cover" | "contain";
 };
 
 export function ShowcaseImage({
@@ -16,6 +16,7 @@ export function ShowcaseImage({
   alt,
   className,
   sizes = "(max-width: 768px) 100vw, 50vw",
+  fit = "cover",
 }: ShowcaseImageProps) {
   return (
     <div
@@ -30,7 +31,13 @@ export function ShowcaseImage({
           alt={alt}
           fill
           sizes={sizes}
-          className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
+          className={cn(
+            "transition-transform duration-500",
+            "motion-safe:group-hover:scale-[1.03]",
+            fit === "cover"
+              ? "object-cover"
+              : "object-contain"
+          )}
         />
       ) : (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-primary">

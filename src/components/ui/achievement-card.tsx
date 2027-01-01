@@ -24,7 +24,7 @@ export function AchievementCard({
   const Icon = categoryIcons[achievement.category];
 
   return (
-    <article className="flex flex-col rounded-2xl border border-border bg-surface p-6 sm:p-8">
+    <article className="interactive-card h-full flex flex-col rounded-2xl border border-border bg-surface p-6 sm:p-8">
       <div className="flex items-start justify-between gap-4">
         <div className="flex size-12 items-center justify-center rounded-xl bg-accent text-primary">
           <Icon

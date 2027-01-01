@@ -10,7 +10,7 @@ export function SkillCard({
   category,
 }: SkillCardProps) {
   return (
-    <article className="rounded-2xl border border-border bg-surface p-6 sm:p-8">
+    <article className="interactive-card h-full rounded-2xl border border-border bg-surface p-6 sm:p-8">
       <h3 className="text-xl font-semibold tracking-tight">
         {category.title}
       </h3>
@@ -19,7 +19,7 @@ export function SkillCard({
         {category.description}
       </p>
 
-      <div className="mt-6 flex flex-wrap gap-2">
+      <div className="mt-6 flex flex-wrap gap-2 h-full">
         {category.skills.map((skill) => (
           <span
             key={skill.name}

@@ -3,6 +3,7 @@ import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { SkillCard } from "@/components/ui/skill-card";
 import { skillCategories } from "@/data/skills";
+import { Reveal } from "@/components/motion/reveal";
 
 export function Skills() {
   return (
@@ -19,12 +20,15 @@ export function Skills() {
         />
 
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {skillCategories.map((category) => (
-            <SkillCard
-              key={category.id}
-              category={category}
-            />
-          ))}
+        {skillCategories.map((category, index) => (
+            <Reveal
+            key={category.id}
+            delay={(index % 3) * 0.08}
+            className="h-full"
+            >
+            <SkillCard category={category} />
+            </Reveal>
+        ))}
         </div>
       </Container>
     </section>

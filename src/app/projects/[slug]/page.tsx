@@ -54,7 +54,11 @@ export default async function ProjectPage({
   }
 
   return (
-    <main className="py-12 sm:py-20">
+    <main
+    id="main-content"
+    tabIndex={-1}
+    className="py-12 sm:py-20"
+    >
       <Container className="max-w-5xl">
         <Link
           href="/#projects"
@@ -122,10 +126,11 @@ export default async function ProjectPage({
         </header>
 
         <ShowcaseImage
-          src={project.image}
-          alt={project.title}
-          sizes="(max-width: 1024px) 100vw, 1024px"
-          className="mt-10 rounded-2xl border border-border"
+        src={project.image}
+        alt={project.title}
+        sizes="(max-width: 1024px) 100vw, 1024px"
+        className="mt-10 rounded-2xl border border-border"
+        fit="contain"
         />
 
         <div className="mt-14 space-y-12">

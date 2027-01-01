@@ -6,7 +6,7 @@ import { Container } from "@/components/ui/container";
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-[70vh] items-center py-16">
+    <main   id="main-content" tabIndex={-1} className="flex min-h-[70vh] items-center py-16">
       <Container className="text-center">
         <p className="font-mono text-6xl font-bold text-primary sm:text-8xl">
           404

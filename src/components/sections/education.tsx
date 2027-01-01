@@ -27,7 +27,7 @@ export function Education() {
           {education.map((item) => (
             <article
               key={item.id}
-              className="rounded-2xl border border-border bg-surface p-5 sm:p-8"
+              className="interactive-card rounded-2xl border border-border bg-surface p-5 sm:p-8"
             >
               <div className="flex items-start gap-4 sm:gap-6">
                 <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent text-primary sm:size-14">

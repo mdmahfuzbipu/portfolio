@@ -26,7 +26,7 @@ export function LeadershipSection() {
           {leadership.map((item) => (
             <article
               key={item.id}
-              className="rounded-2xl border border-border bg-surface p-6 sm:p-8"
+              className="interactive-card rounded-2xl border border-border bg-surface p-6 sm:p-8"
             >
               <div className="flex flex-col gap-5 sm:flex-row">
                 <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent text-primary">

@@ -1,4 +1,4 @@
-
+import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
 type SectionHeadingProps = {
@@ -17,7 +17,7 @@ export function SectionHeading({
   className,
 }: SectionHeadingProps) {
   return (
-    <div className={cn("mb-10 sm:mb-12", className)}>
+    <Reveal className={cn("mb-10 sm:mb-12", className)}>
       <p className="mb-4 font-mono text-xs font-medium uppercase tracking-widest text-primary">
         {number} / {label}
       </p>
@@ -31,6 +31,6 @@ export function SectionHeading({
           {description}
         </p>
       )}
-    </div>
+    </Reveal>
   );
 }
