@@ -3,6 +3,7 @@ import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { ResearchCard } from "@/components/ui/research-card";
 import { research } from "@/data/research";
+import { Reveal } from "@/components/motion/reveal";
 
 export function ResearchSection() {
   return (
@@ -19,12 +20,15 @@ export function ResearchSection() {
         />
 
         <div className="grid gap-5">
-          {research.map((item) => (
-            <ResearchCard
-              key={item.slug}
-              item={item}
-            />
-          ))}
+            {research.map((item, index) => (
+            <Reveal
+                key={item.slug}
+                delay={(index % 2) * 0.08}
+                className="h-full"
+            >
+                <ResearchCard item={item} />
+            </Reveal>
+            ))}
         </div>
       </Container>
     </section>

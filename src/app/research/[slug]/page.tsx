@@ -53,7 +53,11 @@ export default async function ResearchPage({
   }
 
   return (
-    <main className="py-12 sm:py-20">
+    <main
+    id="main-content"
+    tabIndex={-1}
+    className="py-12 sm:py-20"
+    >
       <Container className="max-w-5xl">
         <Link
           href="/#research"
@@ -99,6 +103,7 @@ export default async function ResearchPage({
             alt={`Research figure for ${item.title}`}
             sizes="(max-width: 1024px) 100vw, 1024px"
             className="mt-10 rounded-2xl border border-border"
+            fit="contain"
           />
         )}
 

@@ -5,6 +5,10 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 
+import { usePathname } from "next/navigation";
+import { useActiveSection } from "@/hooks/use-active-section";
+import { cn } from "@/lib/utils";
+
 import { Container } from "@/components/ui/container";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { profile } from "@/data/profile";
@@ -16,6 +20,16 @@ const navigation = [
   { label: "Skills", href: "/#skills" },
   { label: "Contact", href: "/#contact" },
 ];
+
+
+const sectionIds = [
+  "hero",
+  "about",
+  "projects",
+  "research",
+  "skills",
+  "contact",
+] as const;
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -33,6 +47,14 @@ export function Navbar() {
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, []);
+    
+    
+    const pathname = usePathname();
+
+    const activeSection = useActiveSection(
+    sectionIds,
+    pathname === "/"
+    );
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
@@ -52,15 +74,35 @@ export function Navbar() {
 
           {/* Desktop navigation */}
           <div className="hidden items-center gap-8 md:flex">
-            {navigation.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="text-sm font-medium text-muted transition-colors hover:text-primary"
-              >
-                {item.label}
-              </Link>
-            ))}
+            {navigation.map((link) => {
+            const isActive =
+                activeSection === link.href.split("#")[1];
+
+            return (
+                <Link
+                key={link.href}
+                href={link.href}
+                aria-current={isActive ? "location" : undefined}
+                className={cn(
+                    "relative text-sm font-medium transition-colors",
+                    "hover:text-primary",
+                    isActive
+                    ? "text-primary"
+                    : "text-muted"
+                )}
+                >
+                {link.label}
+
+                {isActive && (
+                    <span
+                    aria-hidden="true"
+                    className="absolute -bottom-2 left-0 h-0.5 w-full rounded-full bg-primary"
+                    />
+                )}
+                </Link>
+            );
+            })}
+
           </div>
 
           {/* Navigation controls */}

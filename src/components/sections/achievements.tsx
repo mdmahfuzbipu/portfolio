@@ -3,6 +3,7 @@ import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { AchievementCard } from "@/components/ui/achievement-card";
 import { achievements } from "@/data/achievements";
+import { Reveal } from "@/components/motion/reveal";
 
 export function Achievements() {
   return (
@@ -19,12 +20,15 @@ export function Achievements() {
         />
 
         <div className="grid gap-5 md:grid-cols-2">
-          {achievements.map((achievement) => (
-            <AchievementCard
-              key={achievement.id}
-              achievement={achievement}
-            />
-          ))}
+            {achievements.map((achievement, index) => (
+            <Reveal
+                key={achievement.id}
+                delay={(index % 2) * 0.08}
+                className="h-full"
+            >
+                <AchievementCard achievement={achievement} />
+            </Reveal>
+            ))}
         </div>
       </Container>
     </section>

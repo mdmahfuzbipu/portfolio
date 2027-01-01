@@ -4,7 +4,9 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 
+import { ScrollProgress } from "@/components/layout/scroll-progress";
 import { ThemeProvider } from "@/components/providers/theme-provider";
+import { BackToTop } from "@/components/ui/back-to-top";
 
 import "./globals.css";
 
@@ -39,19 +41,29 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
 
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
+      <ThemeProvider
+        attribute="class"
+        defaultTheme="system"
+        enableSystem
+        disableTransitionOnChange
+      >
+        <ScrollProgress />
+
+        <a
+          href="#main-content"
+          className="sr-only z-[70] rounded-lg bg-primary px-4 py-3 text-primary-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
         >
-          <Navbar />
+          Skip to main content
+        </a>
+          
+        <Navbar />
 
-          {children}
+        {children}
 
-          <Footer />
-        </ThemeProvider>
-        
+        <Footer />
+
+        <BackToTop />
+      </ThemeProvider>
 
       </body>
     </html>

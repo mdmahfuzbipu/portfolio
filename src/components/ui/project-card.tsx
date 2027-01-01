@@ -18,7 +18,7 @@ export function ProjectCard({
   return (
     <article
       className={cn(
-        "group flex flex-col overflow-hidden rounded-2xl",
+        "interactive-card group flex flex-col overflow-hidden rounded-2xl",
         "border border-border bg-surface",
         project.featured && "md:col-span-2 lg:grid lg:grid-cols-2"
       )}

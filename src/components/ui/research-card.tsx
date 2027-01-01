@@ -13,7 +13,7 @@ export function ResearchCard({
   item,
 }: ResearchCardProps) {
   return (
-    <article className="rounded-2xl border border-border bg-surface p-6 sm:p-8">
+    <article className="interactive-card h-full rounded-2xl border border-border bg-surface p-6 sm:p-8">
       <div className="flex flex-wrap items-center gap-3">
         <div className="flex size-10 items-center justify-center rounded-lg bg-accent text-primary">
           <FileText

@@ -10,7 +10,7 @@ import { profile } from "@/data/profile";
 export function Hero() {
   return (
     <section
-      id="home"
+      id="hero"
       aria-labelledby="hero-heading"
       className="py-14 sm:py-20 lg:py-24"
     >
