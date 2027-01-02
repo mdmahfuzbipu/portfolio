@@ -1,8 +1,20 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Tailwind CSS v4 integration with Turbopack
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
+  },
+
+  // Remove the X-Powered-By response header
   poweredByHeader: false,
 
+  // Security headers
   async headers() {
     return [
       {

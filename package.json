@@ -2,16 +2,16 @@
   "name": "portfolio",
   "version": "0.1.0",
   "private": true,
-"scripts": {
-  "dev": "next dev",
-  "build": "next build",
-  "start": "next start",
-  "lint": "eslint",
-  "typecheck": "next typegen && tsc --noEmit",
-  "test:e2e": "npm run build && playwright test",
-  "test:e2e:ui": "npm run build && playwright test --ui",
-  "test:e2e:report": "playwright show-report"
-},
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test:e2e": "npm run build && playwright test",
+    "test:e2e:ui": "npm run build && playwright test --ui",
+    "test:e2e:report": "playwright show-report"
+  },
   "dependencies": {
     "clsx": "^2.1.1",
     "lucide-react": "^1.98.0",
