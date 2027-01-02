@@ -1,4 +1,5 @@
 
+import { siteConfig } from "@/config/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -27,19 +28,54 @@ export function generateStaticParams() {
   }));
 }
 
+
 export async function generateMetadata({
   params,
-}: ProjectPageProps): Promise<Metadata> {
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
   const { slug } = await params;
+
   const project = getProjectBySlug(slug);
 
   if (!project) {
-    notFound();
+    return {
+      title: "Project Not Found",
+      robots: {
+        index: false,
+        follow: false,
+      },
+    };
   }
+
+  const url = siteConfig.url
+    ? new URL(`/projects/${project.slug}`, siteConfig.url)
+    : undefined;
 
   return {
     title: project.title,
     description: project.summary,
+
+    alternates: url
+      ? {
+          canonical: url,
+        }
+      : undefined,
+
+    openGraph: {
+      type: "website",
+      title: project.title,
+      description: project.summary,
+      siteName: siteConfig.name,
+      locale: siteConfig.locale,
+      url,
+    },
+
+    twitter: {
+      card: "summary_large_image",
+      title: project.title,
+      description: project.summary,
+    },
   };
 }
 

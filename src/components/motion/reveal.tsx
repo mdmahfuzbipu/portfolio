@@ -22,14 +22,15 @@ export function Reveal({
   return (
     <motion.div
       className={className}
-      initial={{
-        opacity: 0,
-        y: shouldReduceMotion ? 0 : distance,
-      }}
-      whileInView={{
-        opacity: 1,
-        y: 0,
-      }}
+      initial={false}
+      whileInView={
+        shouldReduceMotion
+          ? { opacity: 1, y: 0 }
+          : {
+              opacity: [0.65, 1],
+              y: [distance, 0],
+            }
+      }
       viewport={{
         once: true,
         amount: 0.1,

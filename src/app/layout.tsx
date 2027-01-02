@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { siteConfig } from "@/config/site";
 
 import { ScrollProgress } from "@/components/layout/scroll-progress";
 import { ThemeProvider } from "@/components/providers/theme-provider";
@@ -20,13 +21,60 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+
 export const metadata: Metadata = {
+  metadataBase: siteConfig.url
+    ? new URL(siteConfig.url)
+    : undefined,
+
   title: {
-    default: "Md. Mahfuz Hossain | Portfolio",
-    template: "%s | Md. Mahfuz Hossain",
+    default: siteConfig.title,
+    template: `%s | ${siteConfig.name}`,
   },
-  description:
-    "Personal portfolio of Md. Mahfuz Hossain, showcasing software engineering, artificial intelligence research, projects, and professional experience.",
+
+  description: siteConfig.description,
+
+  keywords: [...siteConfig.keywords],
+
+  authors: [
+    {
+      name: siteConfig.name,
+      url: siteConfig.url,
+    },
+  ],
+
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
+
+  applicationName: `${siteConfig.name} Portfolio`,
+
+  category: "Technology",
+
+  robots: {
+    index: Boolean(siteConfig.url),
+    follow: Boolean(siteConfig.url),
+    googleBot: {
+      index: Boolean(siteConfig.url),
+      follow: Boolean(siteConfig.url),
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+
+  openGraph: {
+    type: "website",
+    locale: siteConfig.locale,
+    siteName: siteConfig.name,
+    title: siteConfig.title,
+    description: siteConfig.description,
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.title,
+    description: siteConfig.description,
+  },
 };
 
 export default function RootLayout({

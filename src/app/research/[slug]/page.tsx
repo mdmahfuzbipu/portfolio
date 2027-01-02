@@ -1,4 +1,4 @@
-
+import { siteConfig } from "@/config/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -26,19 +26,54 @@ export function generateStaticParams() {
   }));
 }
 
+
 export async function generateMetadata({
   params,
-}: ResearchPageProps): Promise<Metadata> {
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
   const { slug } = await params;
+
   const item = getResearchBySlug(slug);
 
   if (!item) {
-    notFound();
+    return {
+      title: "Research Not Found",
+      robots: {
+        index: false,
+        follow: false,
+      },
+    };
   }
+
+  const url = siteConfig.url
+    ? new URL(`/research/${item.slug}`, siteConfig.url)
+    : undefined;
 
   return {
     title: item.title,
     description: item.summary,
+
+    alternates: url
+      ? {
+          canonical: url,
+        }
+      : undefined,
+
+    openGraph: {
+      type: "website",
+      title: item.title,
+      description: item.summary,
+      siteName: siteConfig.name,
+      locale: siteConfig.locale,
+      url,
+    },
+
+    twitter: {
+      card: "summary_large_image",
+      title: item.title,
+      description: item.summary,
+    },
   };
 }
 
