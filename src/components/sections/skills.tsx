@@ -19,12 +19,12 @@ export function Skills() {
           description="Technologies and tools I have used across software development, academic research, and collaborative projects."
         />
 
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3">
         {skillCategories.map((category, index) => (
             <Reveal
             key={category.id}
             delay={(index % 3) * 0.08}
-            className="h-full"
+            className="flex min-w-0 flex-col"
             >
             <SkillCard category={category} />
             </Reveal>
